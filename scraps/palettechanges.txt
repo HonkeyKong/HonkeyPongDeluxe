@@ -1,0 +1,6 @@
+src/engine.oph:9:  `LoadPalette honkeyPal
+src/engine.oph:52:  `LoadPalette gamePal          ; Load the default game palette.
+src/engine.oph:199:  `LoadPalette gamePal
+src/render.oph:247:  `loadPalette gamePal
+src/render.oph:263:  `loadPalette skullPal
+src/render.oph:279:  `loadPalette heartPal

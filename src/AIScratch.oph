@@ -1,0 +1,14 @@
+;Single Player AI
+
+CheckSP:
+	LDA numPlayers
+	CMP #$01
+	BNE CheckP2Input
+
+
+CheckBallPos:
+	LDA BallRight
+	CMP #$01
+	BNE + ; Whatever goes past the BallChecking AI
+	LDA BallYPos
+	CMP P2MidY ; Check these variables in the actual code, just guessing here.

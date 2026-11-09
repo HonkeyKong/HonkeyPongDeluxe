@@ -1,0 +1,70 @@
+; HonkeyPong Deluxe 64KB CHR-ROM
+
+; Constants for banks are here, so they can be updated in one place
+; instead of updating bank numbers everywhere in the source code.
+
+; Title Card Data (4KB)
+.incbin "../res/chr/title/honkeylogo.chr" 		; 00-02 (Logo)
+.alias HonkeyLogoBank 	$00
+.incbin "../res/chr/sprites/honkeysprite.chr" 	; 03 (It's me!)
+.alias HonkeySpriteBank $03
+
+; Font Data (12KB)
+.incbin "../res/chr/font/retro-pc.chr" 			; 04 (Retro PC)
+.alias RetroFontBank $04
+.incbin "../res/chr/font/altreality.chr" 		; 06 (Alternate Reality)
+.alias AltFontBank $06
+.incbin "../res/chr/font/boxy-bold.chr" 		; 08 (Boxy Bold)
+.alias BoxyFontBank $08
+.incbin "../res/chr/font/allyerbase.chr" 		; 0A (Zero Wing)
+.alias AYBFontBank $0A
+.incbin "../res/chr/font/iriquois.chr" 			; 0C (Iriquois)
+.alias IriquoisFontBank $0C
+.incbin "../res/chr/font/sr388.chr" 			; 0E (SR388)
+.alias SR388FontBank $0E
+.incbin "../res/chr/font/kodos.chr" 			; 10 (Kodos)
+.alias KodosFontBank $10
+.incbin "../res/chr/font/creampuff.chr" 		; 12 (Creampuff)
+.alias CreampuffFontBank $12
+
+; Sprite Data (4KB)
+
+.incbin "../res/chr/sprites/old-school.chr" 	; 14 (Old School)
+.alias OldSchoolSpriteBank $14
+.incbin "../res/chr/sprites/skullbones.chr"		; 15 (Skull & Bones)
+.alias SkullSpriteBank $15
+.incbin "../res/chr/sprites/heart.chr"			; 16 (Heart)
+.alias HeartSpriteBank $16
+.incbin "../res/chr/tileset/1kblanks.chr" 		; 17 (Blank Bank)
+
+; Title Screen Data (2KB)
+
+.incbin "../res/chr/title/newtitle.chr" 		; 18 (Title Screen)
+.alias TitleScreenBank $18
+.incbin "../res/chr/title/newtitle-ext.chr" 		; 19 (Title Screen, extra letters)
+
+; Background Data (8KB)
+
+.incbin "../res/chr/background/retro.chr" 		; 1A (Retro)
+.alias RetroBGBank $1A
+.incbin "../res/chr/background/hearts2.chr"		; 1C (Hearts)
+.alias HeartBGBank $1C
+.incbin "../res/chr/background/skulls.chr" 		; 1E (Skulls)
+.alias SkullBGBank $1E
+.incbin "../res/chr/background/redux.chr" 		; 20 (Credits Border)
+.alias CreditsBGBank $20
+
+; Dummy Data (6KB)
+.incbin "../res/chr/tileset/2kblanks.chr" 		; 22-23 (Blank Bank)
+.alias DummyCHR2K $22
+.incbin "../res/chr/tileset/2kblanks.chr" 		; 24-25
+.incbin "../res/chr/tileset/2kblanks.chr" 		; 26-27
+
+; Retro Title Card (4KB)
+.incbin "../res/chr/title/retrocard4k.chr" 		; 28-2B (Retro Card)
+.alias RetroCardBank $28
+
+; Dummy Data (20KB)
+.incbin "../res/banks/dummy4k.bin" ; 2C-2F (Dummy 4KB)
+.incbin "../res/banks/dummy8k.bin" ; 30-37 (Dummy 8KB)
+.incbin "../res/banks/dummy8k.bin" ; 38-3F (Dummy 8KB)

@@ -1,0 +1,12 @@
+
+2
+00000	0018	b	h	0	HasFourScore
+00001	0424	b	h	0	Title Cursor Index
+00002	0019	b	h	0	Pad1 Byte 0
+00003	001A	b	h	0	Pad1 Byte 1
+00004	001B	b	h	0	Pad1 Byte 2
+00005	001C	b	h	0	Pad2 Byte 0
+00006	001D	b	h	0	Pad2 Byte 1
+00007	001E	b	h	0	Pad2 Byte 2
+	h	0	Pad2 Byte 2
+00009	0424	b	h	0	Title Cursor Index

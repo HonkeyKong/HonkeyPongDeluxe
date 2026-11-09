@@ -1,0 +1,13 @@
+; Avatar Sprite data
+; 4 tiles wide, 6 tiles tall.
+X Position - Column 1:
+#$70 (112)
+
+X Position - Column 2:
+#$78 (112)
+
+X Position - Column 3:
+#$80 (112)
+
+X Position - Column 4:
+#$88 (112)

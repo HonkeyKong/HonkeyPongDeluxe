@@ -1,0 +1,22 @@
+; MetaSprites.oph
+; Initial library for handling of MetaSprites.
+
+;MetaSpriteStruct:
+; msNumTiles 	- 1 byte, Number of Tiles, from 1-64
+; msTileIndices - len(msNumTiles), Tile Indices in current bank
+; msTileX 		- len(msNumTiles), X Position of indexed tile, relative
+; msTileY 		- len(msNumTiles), Y Position of indexed tile, relative 
+; msTileAttr 	- len(msNumTiles), Attributes of indexed tile
+; TODO: Figure this shit out.
+
+CreateMetaSprite:
+  NOP
+  RTS
+
+UpdateMetaSprite:
+  NOP
+  RTS
+
+DeleteMetaSprite:
+  NOP
+  RTS
