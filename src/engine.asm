@@ -30,12 +30,17 @@ SwitchGameBanks:
 EnginePaused:
 
   LDA ButtonsP1
-  AND #BUTTON_A
+  AND #BUTTON_START
   BEQ +
+  AND BufferP1          ; Was Start already held last frame?
+  BNE +                 ; If so, it's not a new press. Skip.
   JSR RestorePauseRow
   JSR ResetScroll
   LDA #STATEPLAYING
   STA GameState
+  LDA BufferP1          ; Mark this Start press as used.
+  ORA #BUTTON_START
+  STA BufferP1
 * RTS
 
 EngineGameOver:

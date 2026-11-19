@@ -16,6 +16,8 @@ EngineOptions:
   STA OptionsTileIndex
   STA OptionsTextIndex
   STA OptionsMusicIndex
+  LDA #AIDEFAULT
+  STA OptionsAIIndex
 * LDA #$00
   STA TitleCardShowing
   STA FieldRendered
@@ -58,7 +60,10 @@ EngineOptions:
   
   ; Draw BGM Selection
   JSR RenderOptionsStringMusic
-  
+
+  ; Draw AI Difficulty Selection
+  JSR RenderOptionsStringAI
+
   ; Draw Preview Sprites
   JSR RenderOptionsSprites
   
@@ -96,7 +101,7 @@ OptionsInput:
   LDY OptionsCursorIndex  ; Pull current cursor index
   INY                     ; Add one
   STY OptionsCursorIndex  ; Store new cursor index
-  CPY #$04                ; Is it out of bounds?
+  CPY #$05                ; Is it out of bounds?
   BNE +                   ; If not, skip ahead.
 
   LDY #$00                ; If yes, reset to zero (wrap around)
@@ -114,7 +119,7 @@ OptionsInput:
   CPY #$FF                ; Is it out of bounds?
   BNE +                   ; If not, we're done.
 
-  LDY #$03                ; If yes, reset to index 2
+  LDY #$04                ; If yes, reset to the last index
   STY OptionsCursorIndex  ; (wrap to bottom) and store
 
 * LDA ButtonsP1
@@ -179,13 +184,27 @@ OptionsInput:
   LDY #$00
   STY OptionsMusicIndex
 
+* LDX OptionsCursorIndex
+  CPX #$04
+  BNE +
+  ; Index 4 - AI Difficulty
+  LDY OptionsAIIndex
+  INY
+  STY OptionsAIIndex
+  LDA #$01
+  STA AIUpdated
+  CPY #AILEVELS
+  BNE +
+  LDY #$00
+  STY OptionsAIIndex
+
 
 ReadOptionsLeft:
 * LDA ButtonsP1
   AND #DPAD_LEFT
-  BEQ ++++
+  BEQ +++++
   CMP BufferP1
-  BEQ ++++
+  BEQ +++++
 
   LDX OptionsCursorIndex
   CPX #$00
@@ -242,5 +261,19 @@ ReadOptionsLeft:
   BNE +
   LDY #$02
   STY OptionsMusicIndex
+
+* LDX OptionsCursorIndex
+  CPX #$04
+  BNE +
+  ; Index 4 - AI Difficulty
+  LDY OptionsAIIndex
+  DEY
+  STY OptionsAIIndex
+  LDA #$01
+  STA AIUpdated
+  CPY #$FF
+  BNE +
+  LDY #AILEVELS-1
+  STY OptionsAIIndex
 
 * RTS

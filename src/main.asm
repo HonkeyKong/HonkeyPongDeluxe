@@ -144,6 +144,8 @@
   .space  P2PaddleUp          1   ; Is the P2 Paddle moving up?
   .space  P2PaddleDown        1   ; Is the P2 Paddle moving down?
   .space  PauseFrameCounter   1   ; Pause Frame Counter, duh.
+  .space  OptionsAIIndex      1   ; Index of current AI difficulty.
+  .space  AIUpdated           1   ; Flag raised when AI difficulty is updated.
   .space  BallHistIdx         1   ; Newest slot in the ball position history.
   .space  BallHistX           8   ; Ball X positions from the last 8 frames.
   .space  BallHistY           8   ; Ball Y positions from the last 8 frames.
@@ -214,6 +216,8 @@ RESET:
   
   LDA #$01
   STA InitialOptions  ; Set a flag to tell the engine we're initialized.
+  LDA #AIDEFAULT
+  STA OptionsAIIndex  ; Default AI difficulty, even if Options is never opened.
 
   JSR WaitVBlank    ; VBlank #2
   
@@ -269,6 +273,12 @@ NMI:
   JSR RenderOptionsStringMusic
   LDA #$00
   STA MusicUpdated
+  ; Draw AI Difficulty Selection
+* LDA AIUpdated
+  BEQ +
+  JSR RenderOptionsStringAI
+  LDA #$00
+  STA AIUpdated
 
 CheckGameOver:
 * LDA GameState

@@ -523,8 +523,25 @@ LDY OptionsMusicIndex
   INX
   CPX #$0A
   BNE -
-  
+
 * RTS
+
+RenderOptionsStringAI:
+  `setPPU OptionsAILoc
+  LDA OptionsAIIndex  ; Each AI string is 16 bytes long,
+  ASL                 ; so multiply the index by 16 to
+  ASL                 ; find the start of the string.
+  ASL
+  ASL
+  TAX
+  LDY #$00
+* LDA AIStrings, X
+  STA VRAMIO
+  INX
+  INY
+  CPY #$10
+  BNE -
+  RTS
 
 Clear4PlayersTitle:
   ; Clear "3 Players" Line

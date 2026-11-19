@@ -1,6 +1,6 @@
 PauseText:
-  .byte 7, 6
-  .byte $00, "Press A to Resume."
+  .byte 7, 4
+  .byte $00, "Press Start to Resume."
   .byte $FE
 
 EnginePlaying:
@@ -75,6 +75,12 @@ EnginePlaying:
 
   LDA #$01
   STA FieldRendered
+
+  ; The Start press that began the game is handled on this
+  ; same frame, so mark it as used or it would pause the game.
+  LDA BufferP1
+  ORA #BUTTON_START
+  STA BufferP1
   JSR InitSprites
   JSR EnableGFX
 
@@ -225,11 +231,13 @@ CheckP1Down:
   ADC #PADDLELENGTH
   STA Paddle1YBot
   
-CheckP1Select:
+CheckP1Start:
 * LDA ButtonsP1
-  AND #BUTTON_SELECT
+  AND #BUTTON_START
   BEQ +
-  
+  AND BufferP1        ; Was Start already held last frame?
+  BNE +               ; If so, it's not a new press. Skip.
+
   ; LDA #$05
   ; STA PauseFrameCounter
   ; JSR WaitVBlank
@@ -240,6 +248,11 @@ CheckP1Select:
   JSR ResetScroll
   LDA #STATEPAUSED
   STA GameState
+  ; Mark this Start press as used, so EnginePaused (which
+  ; runs later this same frame) doesn't unpause right away.
+  LDA BufferP1
+  ORA #BUTTON_START
+  STA BufferP1
 
 AICheck:
 * LDA numPlayers
@@ -257,9 +270,18 @@ P2PaddleAI:
   JMP CheckPaddle1
 NotBallRight:
   LDA #$00          ; Reset the paddle directions.
-  STA P2PaddleUp    ; This allows the CheckPaddle function 
+  STA P2PaddleUp    ; This allows the CheckPaddle function
   STA P2PaddleDown  ; to handle it just like a human player.
-  
+
+  ; Difficulty: easier AIs wait until the ball is further
+  ; across the court before they start chasing it.
+  LDX OptionsAIIndex
+  LDA BallX
+  CMP AIReactTable, X
+  BCS AIChase       ; Ball is past the reaction point, chase it.
+  JMP CheckPaddle1  ; Not yet, leave the paddle where it is.
+
+AIChase:
   LDA BallY         ; Check the ball Y position
   CMP Paddle2YTop   ; Is it above top of the paddle?
   BCS +             ; If so, skip to the next part.
@@ -270,7 +292,7 @@ NotBallRight:
   STA P2PaddleUp    ; Set the P2 Paddle flag moving up.
   SEC               ; Set the carry bit (Prepare for subtraction)
   LDA Paddle2YTop   ; Pull the second paddle top position again.
-  SBC #$04          ; Subtract 2 (Move the paddle up)
+  SBC AISpeedTable, X ; Subtract the AI speed (Move the paddle up)
   STA Paddle2YTop   ; Store the new position in RAM.
   CLC               ; Clear the carry bit (Prepare for addition)
   ADC #PADDLELENGTH ; Add with carry using Paddle Length Constant.
@@ -286,7 +308,7 @@ NotBallRight:
   STA P2PaddleDown  ; Set the downward-moving flag.
   CLC               ; Clear the carry bit.
   LDA Paddle2YTop   ; Pull the Paddle Y Position from RAM.
-  ADC #$04          ; Add 2 (Make the paddle go down)
+  ADC AISpeedTable, X ; Add the AI speed (Make the paddle go down)
   STA Paddle2YTop   ; Store the new position in RAM.
   CLC
   ADC #PADDLELENGTH ; Same hitbox calculation as before.
@@ -388,7 +410,7 @@ CheckPaddle1:
   BEQ +             ; Yes? Skip ahead.
   DEC BallSpeedY    ; No? Make it move down slower.
 
-  LDA P1PaddleDown
+* LDA P1PaddleDown
   BEQ +
   LDA BallUp
   BEQ +

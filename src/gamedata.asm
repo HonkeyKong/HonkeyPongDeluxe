@@ -22,12 +22,16 @@
   ; Smoke trail
   .alias BALLMAXSPEED   $05   ; BallSpeedY at which the smoke trail appears.
   .alias BALLHISTMASK   $07   ; Ball position history is 8 frames long.
-  .alias PUFF3DELAY     $01   ; Frames behind the ball for each puff.
-  .alias PUFF2DELAY     $03
-  .alias PUFF1DELAY     $05
+  .alias PUFF3DELAY     $02   ; Frames behind the ball for each puff.
+  .alias PUFF2DELAY     $04
+  .alias PUFF1DELAY     $06
   .alias PUFF1TILE      $85   ; Small puff
   .alias PUFF2TILE      $86   ; Medium puff
   .alias PUFF3TILE      $87   ; Large puff
+
+  ; AI difficulty
+  .alias AILEVELS       $04   ; Easy, Normal, Hard, Cheating Bastard.
+  .alias AIDEFAULT      $03   ; Cheating Bastard, the original AI.
 
 ; These are the locations in the PPU
 ; Memory where the tables should be changed.
@@ -42,14 +46,17 @@
   .alias  OptionsTextLoc    $2973
   .alias  OptionsMusicLoc   $29B3
 
+; The AI string is 16 ($10) bytes long, to fit "Cheating Bastard".
+  .alias  OptionsAILoc      $29ED
+
   .alias  gameOverField     $29CB
   .alias  pressStartField   $29E6
 
 ; The strip of the playfield covered by the pause message,
 ; and where that strip starts in the current background.
-  .alias  PauseRowLoc       $28E6
-  .alias  PauseRowBG        $46
-  .alias  PauseRowLength    $13
+  .alias  PauseRowLoc       $28E4
+  .alias  PauseRowBG        $44
+  .alias  PauseRowLength    $17
 
 ; Aliases for partial playfield rendering
   .alias 	PlayfieldBGCenter				$28A0
@@ -108,11 +115,27 @@ MusicString1:
 MusicString2:
   .byte "  Holder 3"
 
+; AI difficulty names, 16 bytes each, indexed by OptionsAIIndex * 16.
+AIStrings:
+  .byte "            Easy"
+  .byte "          Normal"
+  .byte "            Hard"
+  .byte "Cheating Bastard"
+
+; How many pixels per frame the AI paddle moves.
+AISpeedTable:
+  .byte $01, $02, $03, $04
+
+; The AI only chases the ball once BallX reaches this point.
+; Lower values mean the AI starts reacting sooner.
+AIReactTable:
+  .byte $A0, $80, $40, $00
+
 TitleCursors:
   .byte $97, $9E, $A7, $AE, $B7, $BE
 
 OptionsCursors:
-  .byte $36, $46, $56, $66
+  .byte $36, $46, $56, $66, $76
 
 scoreRow:
   .byte "  Player 1: 0    Player 2: 0    "
