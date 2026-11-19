@@ -19,6 +19,16 @@
   .alias PADDLE1X       $18
   .alias PADDLE2X       $E2
 
+  ; Smoke trail
+  .alias BALLMAXSPEED   $05   ; BallSpeedY at which the smoke trail appears.
+  .alias BALLHISTMASK   $07   ; Ball position history is 8 frames long.
+  .alias PUFF3DELAY     $01   ; Frames behind the ball for each puff.
+  .alias PUFF2DELAY     $03
+  .alias PUFF1DELAY     $05
+  .alias PUFF1TILE      $85   ; Small puff
+  .alias PUFF2TILE      $86   ; Medium puff
+  .alias PUFF3TILE      $87   ; Large puff
+
 ; These are the locations in the PPU
 ; Memory where the tables should be changed.
 ; Found by starting at $2000 and counting

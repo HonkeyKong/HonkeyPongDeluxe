@@ -60,6 +60,15 @@
   .space  PaddleP2Mid       4
   .space  PaddleP2Bot       4
 
+  ; Smoke Puff sprites, 4 bytes per sprite.
+  ; When the ball reaches top speed, these are
+  ; drawn in a trail along the ball's recent path.
+  ; Puff1 is the smallest and furthest back,
+  ; Puff3 is the largest and closest to the ball.
+  .space  Puff1             4
+  .space  Puff2             4
+  .space  Puff3             4
+
   ; Cursor Sprites, 4 bytes per sprite.
   ; X Position, Index and Attributes are fixed.
 
@@ -135,6 +144,9 @@
   .space  P2PaddleUp          1   ; Is the P2 Paddle moving up?
   .space  P2PaddleDown        1   ; Is the P2 Paddle moving down?
   .space  PauseFrameCounter   1   ; Pause Frame Counter, duh.
+  .space  BallHistIdx         1   ; Newest slot in the ball position history.
+  .space  BallHistX           8   ; Ball X positions from the last 8 frames.
+  .space  BallHistY           8   ; Ball Y positions from the last 8 frames.
 
 ; -------------------- END OF DATA SEGMENT --------------------
 

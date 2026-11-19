@@ -192,6 +192,90 @@ RotateBall:
   STY BallFrame           ; Store back into RAM.
   RTS
 
+; Smoke trail. Every frame of play, the ball's position is logged
+; into an 8-frame ring buffer. At max speed, the three puff sprites
+; are placed where the ball was a few frames ago, so the trail
+; follows the ball's real path, bounces and all.
+UpdateSmoke:
+  ; Log the ball's current position in the next history slot.
+  LDA BallHistIdx
+  CLC
+  ADC #$01
+  AND #BALLHISTMASK
+  STA BallHistIdx
+  TAX
+  LDA BallY
+  STA BallHistY, X
+  LDA BallX
+  STA BallHistX, X
+
+  ; Only show the smoke at top speed.
+  LDA BallSpeedY
+  CMP #BALLMAXSPEED
+  BEQ ShowSmoke
+
+  ; Below top speed, park the puffs off-screen.
+  LDA #$FE
+  STA Puff1
+  STA Puff2
+  STA Puff3
+  RTS
+
+ShowSmoke:
+  ; Tile indices, small to large.
+  LDA #PUFF1TILE
+  STA Puff1+1
+  LDA #PUFF2TILE
+  STA Puff2+1
+  LDA #PUFF3TILE
+  STA Puff3+1
+
+  ; Palette 3, flipped to face away from the ball's direction.
+  LDA #SpritePal3
+  LDY BallLeft
+  BEQ SmokeNoFlipX
+  ORA #SpriteFlipX
+SmokeNoFlipX:
+  LDY BallDown
+  BEQ SmokeNoFlipY
+  ORA #SpriteFlipY
+SmokeNoFlipY:
+  STA Puff1+2
+  STA Puff2+2
+  STA Puff3+2
+
+  ; Place each puff at an older ball position.
+  LDA BallHistIdx
+  SEC
+  SBC #PUFF3DELAY
+  AND #BALLHISTMASK
+  TAX
+  LDA BallHistY, X
+  STA Puff3
+  LDA BallHistX, X
+  STA Puff3+3
+
+  LDA BallHistIdx
+  SEC
+  SBC #PUFF2DELAY
+  AND #BALLHISTMASK
+  TAX
+  LDA BallHistY, X
+  STA Puff2
+  LDA BallHistX, X
+  STA Puff2+3
+
+  LDA BallHistIdx
+  SEC
+  SBC #PUFF1DELAY
+  AND #BALLHISTMASK
+  TAX
+  LDA BallHistY, X
+  STA Puff1
+  LDA BallHistX, X
+  STA Puff1+3
+  RTS
+
 UpdateSprites:
   ; The first OAM byte for a sprite is always
   ; The Y position, so to update Y, it's safe
@@ -239,6 +323,9 @@ UpdateSprites:
   CLC
   ADC #$08
   STA PaddleP2Bot
+
+  ; Update the smoke trail behind the ball.
+  JSR UpdateSmoke
 
 * LDA GameState
   CMP #STATEGAMEOVER
